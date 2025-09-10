@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HDIMS - Health Data Information & Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a73e8;
+            --secondary: #0b5394;
+            --accent: #34a853;
+            --light: #f8f9fa;
+            --dark: #202124;
+            --gray: #5f6368;
+            --danger: #ea4335;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .govt-text {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #d33426;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        .app-mockup {
+            max-width: 300px;
+            margin: 40px auto;
+            position: relative;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .app-mockup img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: white;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.2);
+            color: var(--accent);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .feature-card p {
+            color: var(--gray);
+        }
+
+        /* Login Form */
+        .login-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            margin: 40px auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .login-container.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+        }
+
+        .dashboard.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .health-id-card {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .health-id-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .health-id-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .health-id-item {
+            margin-bottom: 10px;
+        }
+
+        .health-id-item .label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .health-id-item .value {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Claim Form */
+        .claim-form {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        /* Status Tracker */
+        .status-tracker {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .status-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .status-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #e0e0e0;
+            z-index: 1;
+        }
+
+        .status-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .status-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            color: white;
+        }
+
+        .status-step.active .status-icon {
+            background: var(--accent);
+        }
+
+        .status-step.completed .status-icon {
+            background: var(--primary);
+        }
+
+        /* Records Table */
+        .records-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .records-table th, .records-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .records-table th {
+            background: var(--light);
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .records-table tr:hover {
+            background: #f9f9f9;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .health-id-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .status-steps {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .status-steps::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div>
+                        <div class="logo-text">HDIMS</div>
+                        <div class="govt-text">Government of NCT of Delhi</div>
+                    </div>
+                </div>
+                <div class="header-buttons">
+                    <button class="btn btn-primary" id="downloadBtn">
+                        <i class="fas fa-download"></i> Download App
+                    </button>
+                    <button class="btn btn-outline" id="loginBtn">
+                        <i class="fas fa-user"></i> Login
+                    </button>
+                    <button class="btn btn-danger" id="logoutBtn" style="display: none;">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Health Data Information & Management System</h1>
+                <p>A digital initiative by Government of NCT of Delhi to streamline health data management for employees and pensioners</p>
+                
+                <div class="app-mockup">
+                    <img src="https://placehold.co/300x600/1a73e8/white?text=HDIMS+App" alt="HDIMS Mobile App">
+                </div>
+                
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">
+                        <i class="fab fa-google-play"></i> Google Play
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fab fa-apple"></i> App Store
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Form -->
+    <div class="container">
+        <div class="login-container" id="loginForm">
+            <h2 class="form-title">Login to HDIMS</h2>
+            <div class="form-group">
+                <label for="username">Health ID / Username</label>
+                <input type="text" id="username" placeholder="Enter your Health ID or username">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password">
+            </div>
+            <button class="btn btn-primary" id="submitLogin" style="width: 100%;">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="dashboard" id="dashboard">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <div class="user-avatar">RS</div>
+                    <div>
+                        <h3>Rajesh Sharma</h3>
+                        <p>Employee ID: DL1872053</p>
+                    </div>
+                </div>
+                <div>
+                    <button class="btn btn-primary" id="newClaimBtn">
+                        <i class="fas fa-plus"></i> New Claim
+                    </button>
+                </div>
+            </div>
+
+            <!-- Digital Health ID Card -->
+            <div class="health-id-card">
+                <div class="health-id-header">
+                    <h3>Digital Health ID</h3>
+                    <i class="fas fa-id-card fa-2x"></i>
+                </div>
+                <div class="health-id-content">
+                    <div class="health-id-item">
+                        <div class="label">Health ID</div>
+                        <div class="value">DEL-HID-587296</div>
+                    </div>
+                    <div class="health-id-item">
+                        <div class="label">Valid Until</div>
+                        <div class="value">Dec 31, 2025</div>
+                    </div>
+                    <div class="health-id-item">
+                        <div class="label">Category</div>
+                        <div class="value">State Government Employee</div>
+                    </div>
+                    <div class="health-id-item">
+                        <div class="label">Department</div>
+                        <div class="value">Education</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Claim Submission Form -->
+            <div class="claim-form" id="claimForm">
+                <h2 class="form-title">Submit New Claim</h2>
+                <div class="form-group">
+                    <label for="claimType">Claim Type</label>
+                    <input type="text" id="claimType" placeholder="e.g., Medicine, Hospitalization, Surgery">
+                </div>
+                <div class="form-group">
+                    <label for="amount">Amount (₹)</label>
+                    <input type="number" id="amount" placeholder="Enter amount">
+                </div>
+                <div class="form-group">
+                    <label for="hospital">Hospital Name</label>
+                    <input type="text" id="hospital" placeholder="Enter hospital name">
+                </div>
+                <div class="form-group">
+                    <label for="date">Treatment Date</label>
+                    <input type="date" id="date">
+                </div>
+                <div class="form-group">
+                    <label for="file">Upload Documents</label>
+                    <input type="file" id="file">
+                </div>
+                <button class="btn btn-primary" id="submitClaim">
+                    <i class="fas fa-paper-plane"></i> Submit Claim
+                </button>
+            </div>
+
+            <!-- Application Status Tracker -->
+            <div class="status-tracker">
+                <h2 class="form-title">Claim Status</h2>
+                <div class="status-steps">
+                    <div class="status-step completed">
+                        <div class="status-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div>Submitted</div>
+                    </div>
+                    <div class="status-step completed">
+                        <div class="status-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div>Under Review</div>
+                    </div>
+                    <div class="status-step active">
+                        <div class="status-icon">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <div>Processing</div>
+                    </div>
+                    <div class="status-step">
+                        <div class="status-icon">
+                            <i class="fas fa-times"></i>
+                        </div>
+                        <div>Completed</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Records Table -->
+            <h2 class="form-title">Claim History</h2>
+            <table class="records-table">
+                <thead>
+                    <tr>
+                        <th>Claim ID</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>CLM-5871</td>
+                        <td>Medicine</td>
+                        <td>₹2,450</td>
+                        <td>15 Aug 2023</td>
+                        <td>Approved</td>
+                    </tr>
+                    <tr>
+                        <td>CLM-6289</td>
+                        <td>Dental</td>
+                        <td>₹5,700</td>
+                        <td>02 Sep 2023</td>
+                        <td>Approved</td>
+                    </tr>
+                    <tr>
+                        <td>CLM-7352</td>
+                        <td>Hospitalization</td>
+                        <td>₹15,000</td>
+                        <td>20 Sep 2023</td>
+                        <td>Processing</td>
+                    </tr>
+                    <tr>
+                        <td>CLM-8196</td>
+                        <td>Optical</td>
+                        <td>₹3,200</td>
+                        <td>05 Oct 2023</td>
+                        <td>Submitted</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Key Features</h2>
+                <p>Discover the powerful features that make HDIMS the preferred choice for health data management</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h3>Digital Health ID</h3>
+                    <p>Unique digital health ID for every employee and pensioner, eliminating the need for physical cards</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3>Online Claim Submission</h3>
+                    <p>Submit medical bills, reimbursement claims, and hospital cashless requests directly through the app</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search-dollar"></i>
+                    </div>
+                    <h3>Track Application Status</h3>
+                    <p>Track real-time status of submitted claims from submission to reimbursement</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Access Records</h3>
+                    <p>View complete history of all past claims and reimbursements in one place</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div>
+                        <div class="logo-text">HDIMS</div>
+                        <div class="govt-text">Government of NCT of Delhi</div>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#">Home</a>
+                    <a href="#">About</a>
+                    <a href="#">Features</a>
+                    <a href="#">Download</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+                
+                <p>&copy; 2023 Government of NCT of Delhi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const loginForm = document.getElementById('loginForm');
+        const dashboard = document.getElementById('dashboard');
+        const submitLogin = document.getElementById('submitLogin');
+        const submitClaim = document.getElementById('submitClaim');
+        const newClaimBtn = document.getElementById('newClaimBtn');
+        const claimForm = document.getElementById('claimForm');
+
+        // Initially hide the claim form
+        claimForm.style.display = 'none';
+
+        // Login Button Click
+        loginBtn.addEventListener('click', () => {
+            loginForm.classList.add('active');
+            dashboard.classList.remove('active');
+        });
+
+        // Submit Login
+        submitLogin.addEventListener('click', () => {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username && password) {
+                // Hide login form, show dashboard
+                loginForm.classList.remove('active');
+                dashboard.classList.add('active');
+                
+                // Update UI for logged in state
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'flex';
+                
+                // Show notification
+                alert('Login successful! Welcome to HDIMS Dashboard.');
+            } else {
+                alert('Please enter both username and password');
+            }
+        });
+
+        // Logout Button Click
+        logoutBtn.addEventListener('click', () => {
+            // Hide dashboard, show login form
+            dashboard.classList.remove('active');
+            loginForm.classList.add('active');
+            
+            // Update UI for logged out state
+            logoutBtn.style.display = 'none';
+            loginBtn.style.display = 'flex';
+            
+            // Reset form fields
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            
+            // Hide claim form
+            claimForm.style.display = 'none';
+            
+            // Show notification
+            alert('You have been successfully logged out.');
+        });
+
+        // New Claim Button Click
+        newClaimBtn.addEventListener('click', () => {
+            if (claimForm.style.display === 'none') {
+                claimForm.style.display = 'block';
+                claimForm.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                claimForm.style.display = 'none';
+            }
+        });
+
+        // Submit Claim
+        submitClaim.addEventListener('click', () => {
+            const claimType = document.getElementById('claimType').value;
+            const amount = document.getElementById('amount').value;
+            
+            if (claimType && amount) {
+                alert(`Claim for ${claimType} with amount ₹${amount} submitted successfully!`);
+                
+                // Reset form
+                document.getElementById('claimType').value = '';
+                document.getElementById('amount').value = '';
+                document.getElementById('hospital').value = '';
+                document.getElementById('date').value = '';
+                document.getElementById('file').value = '';
+                
+                // Hide form
+                claimForm.style.display = 'none';
+            } else {
+                alert('Please fill in at least claim type and amount');
+            }
+        });
+
+        // Add animations on scroll
+        const animatedElements = document.querySelectorAll('.feature-card');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        animatedElements.forEach(element => {
+            element.style.opacity = '0';
+            observer.observe(element);
+        });
+        
+        // Button hover effects
+        const buttons = document.querySelectorAll('.btn');
+        buttons.forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px)';
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
